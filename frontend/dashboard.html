@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | OtitisAI-CDSS</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+    <header class="navbar">
+        <div class="navbar-container">
+
+            <a href="index.html" class="logo">
+                🩺 OtitisAI-CDSS
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="app.html">Diagnosis</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <a href="report.html">Report</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         MAIN DASHBOARD
+    ========================== -->
+    <main class="dashboard-container">
+
+        <!-- Dashboard Header -->
+        <section class="dashboard-header">
+
+            <div>
+                <p class="eyebrow">CLINICAL DASHBOARD</p>
+
+                <h1>Diagnosis Dashboard</h1>
+
+                <p class="dashboard-description">
+                    Review previous Otitis Media diagnosis results,
+                    confidence scores, symptoms, severity and clinical guidance.
+                </p>
+            </div>
+
+            <a href="app.html" class="new-diagnosis-button">
+                + New Diagnosis
+            </a>
+
+        </section>
+
+
+        <!-- =========================
+             STATISTICS
+        ========================== -->
+        <section class="stats-grid">
+
+            <!-- Total Diagnoses -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    📋
+                </div>
+
+                <div class="stat-content">
+                    <span class="stat-label">
+                        Total Diagnoses
+                    </span>
+
+                    <strong id="totalDiagnoses">
+                        0
+                    </strong>
+                </div>
+            </div>
+
+
+            <!-- Average Confidence -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    🎯
+                </div>
+
+                <div class="stat-content">
+                    <span class="stat-label">
+                        Average Confidence
+                    </span>
+
+                    <strong id="averageConfidence">
+                        0%
+                    </strong>
+                </div>
+            </div>
+
+
+            <!-- Common Diagnosis -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    🩺
+                </div>
+
+                <div class="stat-content">
+                    <span class="stat-label">
+                        Common Diagnosis
+                    </span>
+
+                    <strong id="commonDiagnosis">
+                        —
+                    </strong>
+                </div>
+            </div>
+
+
+            <!-- Low Confidence -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    ⚠️
+                </div>
+
+                <div class="stat-content">
+                    <span class="stat-label">
+                        Low Confidence
+                    </span>
+
+                    <strong id="lowConfidenceCount">
+                        0
+                    </strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             DIAGNOSIS HISTORY
+        ========================== -->
+        <section class="history-section">
+
+            <div class="section-header">
+
+                <div>
+                    <p class="section-eyebrow">
+                        DIAGNOSIS HISTORY
+                    </p>
+
+                    <h2>Previous Diagnoses</h2>
+
+                    <p>
+                        Review and search previously analyzed otoscopic images.
+                    </p>
+                </div>
+
+
+                <div class="history-actions">
+
+                    <button
+                        id="refreshButton"
+                        class="secondary-button"
+                        type="button">
+                        ↻ Refresh
+                    </button>
+
+                    <button
+                        id="clearHistoryButton"
+                        class="danger-button"
+                        type="button">
+                        🗑 Clear History
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Search -->
+            <div class="search-bar">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by diagnosis, image name, symptoms..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- =========================
+                 HISTORY TABLE
+            ========================== -->
+            <div class="table-container">
+
+                <table class="diagnosis-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Image</th>
+                            <th>Diagnosis</th>
+                            <th>Confidence</th>
+                            <th>Symptoms</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="diagnosisTableBody">
+                        <!-- Diagnosis records inserted by dashboard.js -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Empty State -->
+            <div
+                id="emptyState"
+                class="empty-state"
+                style="display: none;">
+
+                <div class="empty-icon">
+                    📋
+                </div>
+
+                <h3>No diagnosis history yet</h3>
+
+                <p>
+                    Complete your first otoscopic image analysis
+                    to see the result here.
+                </p>
+
+                <a
+                    href="app.html"
+                    class="secondary-link-button">
+                    Start Diagnosis
+                </a>
+
+            </div>
+
+
+            <!-- No Search Results -->
+            <div
+                id="noSearchResults"
+                class="empty-state"
+                style="display: none;">
+
+                <div class="empty-icon">
+                    🔍
+                </div>
+
+                <h3>No matching results</h3>
+
+                <p>
+                    Try another diagnosis name, image filename,
+                    symptom or keyword.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             DIAGNOSIS DETAILS
+        ========================== -->
+        <section
+            id="detailsSection"
+            class="details-section"
+            style="display: none;">
+
+            <div class="details-header">
+
+                <div>
+                    <p class="section-eyebrow">
+                        DIAGNOSIS DETAILS
+                    </p>
+
+                    <h2>Diagnosis Information</h2>
+                </div>
+
+                <button
+                    id="closeDetailsButton"
+                    class="secondary-button"
+                    type="button">
+                    ✕ Close
+                </button>
+
+            </div>
+
+
+            <!-- Diagnosis Summary -->
+            <div class="diagnosis-summary">
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Diagnosis
+                    </span>
+
+                    <strong id="detailDiagnosis">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Confidence
+                    </span>
+
+                    <strong id="detailConfidence">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span class="summary-label">
+                        Date
+                    </span>
+
+                    <strong id="detailDate">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Patient / Image Details -->
+            <div class="detail-grid">
+
+                <div class="detail-item">
+                    <span>Patient Age</span>
+                    <strong id="detailAge">—</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Symptom Duration</span>
+                    <strong id="detailDuration">—</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Image Filename</span>
+                    <strong id="detailFilename">—</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Symptoms -->
+            <div class="detail-list-card">
+
+                <h3>Symptoms</h3>
+
+                <div id="detailSymptoms">
+                    —
+                </div>
+
+            </div>
+
+
+            <!-- Recommendations -->
+            <div class="detail-list-card">
+
+                <h3>Recommendations</h3>
+
+                <ul id="detailRecommendations">
+                    <li>—</li>
+                </ul>
+
+            </div>
+
+
+            <!-- Precautions -->
+            <div class="detail-list-card">
+
+                <h3>Precautions</h3>
+
+                <ul id="detailPrecautions">
+                    <li>—</li>
+                </ul>
+
+            </div>
+
+
+            <!-- When To Seek Care -->
+            <div class="detail-list-card">
+
+                <h3>When to Seek Medical Care</h3>
+
+                <ul id="detailSeekCare">
+                    <li>—</li>
+                </ul>
+
+            </div>
+
+
+            <!-- Urgency -->
+            <div class="detail-urgency">
+
+                <span class="urgency-label">
+                    Clinical Guidance
+                </span>
+
+                <strong id="detailUrgency">
+                    —
+                </strong>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="details-actions">
+
+                <button
+                    id="viewReportButton"
+                    class="report-button"
+                    type="button">
+                    📄 View Full Report
+                </button>
+
+                <a
+                    href="app.html"
+                    class="secondary-link-button">
+                    + New Diagnosis
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SYSTEM INFORMATION
+        ========================== -->
+        <section class="system-info">
+
+            <div class="system-card">
+
+                <div class="system-icon">
+                    🤖
+                </div>
+
+                <div>
+                    <h3>OtitisAI-CDSS</h3>
+
+                    <p>
+                        AI-assisted Otitis Media diagnosis using
+                        deep learning image analysis and clinical
+                        information.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="system-status">
+
+                <span class="status-dot"></span>
+
+                <span>
+                    Diagnosis system available
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer class="footer">
+
+        <p>
+            © 2026 OtitisAI-CDSS.
+            AI-assisted clinical decision support.
+        </p>
+
+        <p class="footer-note">
+            This system is intended to support clinical assessment
+            and does not replace professional medical diagnosis.
+        </p>
+
+    </footer>
+
+
+    <!-- Dashboard JavaScript -->
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="OtitisAI-CDSS - AI-assisted Otitis Media Clinical Decision Support System"
+    >
+
+    <title>OtitisAI-CDSS | AI Diagnosis</title>
+
+    <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<header class="navbar">
+
+    <div class="navbar-container">
+
+        <a href="index.html" class="brand">
+
+            <div class="brand-logo">
+                <span>✚</span>
+            </div>
+
+            <div class="brand-text">
+                <strong>
+                    OtitisAI<span>-CDSS</span>
+                </strong>
+
+                <small>
+                    Clinical Decision Support
+                </small>
+            </div>
+
+        </a>
+
+
+        <nav class="navigation">
+
+            <a href="index.html" class="nav-link">
+                Home
+            </a>
+
+            <a href="app.html" class="nav-link active">
+                Diagnosis
+            </a>
+
+            <a href="dashboard.html" class="nav-link">
+                Dashboard
+            </a>
+
+            <a href="report.html" class="nav-link">
+                Reports
+            </a>
+
+        </nav>
+
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <span>AI System Online</span>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main-container">
+
+
+    <!-- =====================================================
+         PAGE HERO
+    ====================================================== -->
+
+    <section class="page-hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                AI-ASSISTED CLINICAL ANALYSIS
+            </div>
+
+            <h1>
+                Otitis Media
+                <span>Diagnosis</span>
+            </h1>
+
+            <p>
+                Analyze an otoscopic image together with clinical information
+                to generate an AI-assisted assessment.
+            </p>
+
+            <div class="hero-meta">
+
+                <span>
+                    <b>01</b> Image Analysis
+                </span>
+
+                <span>
+                    <b>02</b> Clinical Context
+                </span>
+
+                <span>
+                    <b>03</b> AI Assessment
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-status-card">
+
+            <div class="hero-status-icon">
+                ✦
+            </div>
+
+            <div>
+                <small>ANALYSIS ENGINE</small>
+                <strong>Ready for Analysis</strong>
+
+                <span>
+                    Dense CNN + Clinical AI
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ERROR MESSAGE
+    ====================================================== -->
+
+    <div
+        id="errorMessage"
+        class="error-message"
+        style="display:none;"
+        role="alert">
+    </div>
+
+
+    <!-- =====================================================
+         DIAGNOSIS WORKSPACE
+    ====================================================== -->
+
+    <section class="workspace-grid">
+
+
+        <!-- =================================================
+             IMAGE UPLOAD
+        ================================================== -->
+
+        <div class="premium-card upload-card">
+
+            <div class="card-header">
+
+                <div class="header-icon blue-icon">
+                    ◉
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        STEP 01
+                    </span>
+
+                    <h2>
+                        Otoscopic Image
+                    </h2>
+
+                    <p>
+                        Upload a clear image of the ear for AI analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="uploadArea"
+                class="upload-area"
+            >
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp"
+                    hidden
+                >
+
+
+                <label
+                    for="imageInput"
+                    class="upload-label"
+                >
+
+                    <div class="upload-icon-wrapper">
+
+                        <div class="upload-icon">
+                            ↑
+                        </div>
+
+                    </div>
+
+
+                    <h3>
+                        Upload otoscopic image
+                    </h3>
+
+
+                    <p>
+                        Drag & drop your image here
+                    </p>
+
+
+                    <span class="browse-text">
+                        or <b>browse files</b>
+                    </span>
+
+
+                    <div class="supported-formats">
+
+                        <span>JPG</span>
+                        <span>JPEG</span>
+                        <span>PNG</span>
+                        <span>WEBP</span>
+                        <span>BMP</span>
+
+                    </div>
+
+                </label>
+
+
+                <div class="preview-container">
+
+                    <img
+                        id="imagePreview"
+                        src=""
+                        alt="Otoscopic image preview"
+                        style="display:none;"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="upload-info">
+
+                <span class="info-icon">
+                    i
+                </span>
+
+                <div>
+
+                    <strong>
+                        Image quality matters
+                    </strong>
+
+                    <p>
+                        Use a well-lit, focused otoscopic image
+                        with minimal obstruction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CLINICAL INFORMATION
+        ================================================== -->
+
+        <div class="premium-card clinical-card">
+
+            <div class="card-header">
+
+                <div class="header-icon teal-icon">
+                    ♡
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        STEP 02
+                    </span>
+
+                    <h2>
+                        Clinical Information
+                    </h2>
+
+                    <p>
+                        Add patient context to support the AI assessment.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Patient fields -->
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label for="age">
+                        Patient Age
+                    </label>
+
+                    <div class="input-container">
+
+                        <span class="input-icon">
+                            ◉
+                        </span>
+
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="0"
+                            max="120"
+                            placeholder="Enter age"
+                        >
+
+                        <span class="input-unit">
+                            years
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="duration">
+                        Symptom Duration
+                    </label>
+
+                    <div class="input-container">
+
+                        <span class="input-icon">
+                            ◷
+                        </span>
+
+                        <select
+                            id="duration"
+                            name="duration"
+                        >
+
+                            <option value="">
+                                Select duration
+                            </option>
+
+                            <option value="Less than 1 week">
+                                Less than 1 week
+                            </option>
+
+                            <option value="1-2 weeks">
+                                1–2 weeks
+                            </option>
+
+                            <option value="More than 2 weeks">
+                                More than 2 weeks
+                            </option>
+
+                            <option value="More than 1 month">
+                                More than 1 month
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Symptoms -->
+
+            <div class="symptoms-section">
+
+                <div class="symptoms-heading">
+
+                    <div>
+
+                        <label>
+                            Observed Symptoms
+                        </label>
+
+                        <p>
+                            Select all symptoms currently observed.
+                        </p>
+
+                    </div>
+
+                    <span class="optional-badge">
+                        OPTIONAL
+                    </span>
+
+                </div>
+
+
+                <div class="symptoms-grid">
+
+
+                    <label class="symptom-option">
+
+                        <input
+                            type="checkbox"
+                            name="symptoms"
+                            value="ear pain"
+                        >
+
+                        <span class="symptom-box">
+
+                            <span class="symptom-check">
+                                ✓
+                            </span>
+
+                            Ear Pain
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="symptom-option">
+
+                        <input
+                            type="checkbox"
+                            name="symptoms"
+                            value="ear discharge"
+                        >
+
+                        <span class="symptom-box">
+
+                            <span class="symptom-check">
+                                ✓
+                            </span>
+
+                            Ear Discharge
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="symptom-option">
+
+                        <input
+                            type="checkbox"
+                            name="symptoms"
+                            value="fever"
+                        >
+
+                        <span class="symptom-box">
+
+                            <span class="symptom-check">
+                                ✓
+                            </span>
+
+                            Fever
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="symptom-option">
+
+                        <input
+                            type="checkbox"
+                            name="symptoms"
+                            value="hearing loss"
+                        >
+
+                        <span class="symptom-box">
+
+                            <span class="symptom-check">
+                                ✓
+                            </span>
+
+                            Hearing Loss
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="symptom-option">
+
+                        <input
+                            type="checkbox"
+                            name="symptoms"
+                            value="itching"
+                        >
+
+                        <span class="symptom-box">
+
+                            <span class="symptom-check">
+                                ✓
+                            </span>
+
+                            Itching
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="symptom-option">
+
+                        <input
+                            type="checkbox"
+                            name="symptoms"
+                            value="recent cold"
+                        >
+
+                        <span class="symptom-box">
+
+                            <span class="symptom-check">
+                                ✓
+                            </span>
+
+                            Recent Cold
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Actions -->
+
+            <div class="action-area">
+
+                <button
+                    type="button"
+                    id="analyzeButton"
+                    class="primary-button"
+                >
+
+                    <span class="button-icon">
+                        ✦
+                    </span>
+
+                    <span>
+                        Analyze with AI
+                    </span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="resetButton"
+                    class="secondary-button"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+
+            <!-- Loading -->
+
+            <div
+                id="loadingMessage"
+                class="loading-message"
+                style="display:none;"
+                aria-live="polite"
+            >
+
+                <span class="loader"></span>
+
+                <div>
+
+                    <strong>
+                        AI analysis in progress
+                    </strong>
+
+                    <span>
+                        Processing image and clinical information...
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESULTS
+    ====================================================== -->
+
+    <section
+        id="results"
+        class="results-section result-section"
+    >
+
+
+        <!-- Results header -->
+
+        <div class="results-header">
+
+            <div>
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    ANALYSIS COMPLETE
+                </div>
+
+                <h2>
+                    Clinical Assessment
+                </h2>
+
+                <p>
+                    AI-assisted findings generated from the submitted
+                    image and clinical information.
+                </p>
+
+            </div>
+
+
+            <div class="assessment-ready">
+
+                <span>
+                    ✓
+                </span>
+
+                Assessment Ready
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             DIAGNOSIS HERO
+        ================================================== -->
+
+        <div class="diagnosis-hero">
+
+
+            <div class="diagnosis-content">
+
+                <div class="diagnosis-symbol">
+                    ✚
+                </div>
+
+
+                <div>
+
+                    <span class="result-label">
+                        PREDICTED CONDITION
+                    </span>
+
+                    <h3 id="predictionResult">
+                        —
+                    </h3>
+
+                    <p>
+                        AI-assisted image classification result
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="confidence-box">
+
+                <span>
+                    AI CONFIDENCE
+                </span>
+
+                <strong id="confidenceResult">
+                    —
+                </strong>
+
+                <small>
+                    Model confidence
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             METRICS
+        ================================================== -->
+
+        <div class="metrics-grid">
+
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span class="metric-icon severity">
+                        ◉
+                    </span>
+
+                    <span class="metric-label">
+                        SEVERITY
+                    </span>
+                </div>
+
+                <strong>
+                    See assessment
+                </strong>
+
+                <small>
+                    Clinical review
+                </small>
+
+            </div>
+
+
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+                    <span class="metric-icon score">
+                        #
+                    </span>
+
+                    <span class="metric-label">
+                        SEVERITY SCORE
+                    </span>
+                </div>
+
+                <strong>
+                    See assessment
+                </strong>
+
+                <small>
+                    AI-assisted score
+                </small>
+
+            </div>
+
+
+
+            <div class="metric-card file-card">
+
+                <div class="metric-top">
+
+                    <span class="metric-icon image">
+                        ▧
+                    </span>
+
+                    <span class="metric-label">
+                        IMAGE
+                    </span>
+
+                </div>
+
+                <strong id="filenameResult">
+                    —
+                </strong>
+
+                <small>
+                    Uploaded source
+                </small>
+
+            </div>
+
+
+
+            <div class="metric-card">
+
+                <div class="metric-top">
+
+                    <span class="metric-icon urgency">
+                        !
+                    </span>
+
+                    <span class="metric-label">
+                        URGENCY
+                    </span>
+
+                </div>
+
+                <strong>
+                    See guidance
+                </strong>
+
+                <small>
+                    Follow-up priority
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             SEVERITY
+        ================================================== -->
+
+        <div
+            id="severityContainer"
+            class="premium-card severity-card"
+        >
+
+            <div class="card-header compact">
+
+                <div class="header-icon amber-icon">
+                    !
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        CLINICAL REVIEW
+                    </span>
+
+                    <h2>
+                        Severity Assessment
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="severity-layout">
+
+
+                <div class="severity-main">
+
+                    <span>
+                        AI-assisted severity level
+                    </span>
+
+                    <strong id="severityResult">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="severity-score">
+
+                    <span>
+                        SCORE
+                    </span>
+
+                    <strong id="severityScore">
+                        —
+                    </strong>
+
+                    <small>
+                        AI-assisted assessment
+                    </small>
+
+                </div>
+
+
+                <div class="severity-factors">
+
+                    <span>
+                        CONTRIBUTING FACTORS
+                    </span>
+
+                    <ul id="severityFactors"></ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EVIDENCE
+        ================================================== -->
+
+        <div class="premium-card evidence-card">
+
+            <div class="card-header compact">
+
+                <div class="header-icon purple-icon">
+                    ◈
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        EVIDENCE
+                    </span>
+
+                    <h2>
+                        Analysis Evidence
+                    </h2>
+
+                    <p>
+                        Information considered during the assessment.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="evidence-grid">
+
+
+                <div class="evidence-item">
+
+                    <span>
+                        IMAGE PREDICTION
+                    </span>
+
+                    <strong id="imagePrediction">
+                        N/A
+                    </strong>
+
+                </div>
+
+
+                <div class="evidence-item">
+
+                    <span>
+                        IMAGE CONFIDENCE
+                    </span>
+
+                    <strong id="imageConfidence">
+                        N/A
+                    </strong>
+
+                </div>
+
+
+                <div class="evidence-item evidence-wide">
+
+                    <span>
+                        CLINICAL SYMPTOMS
+                    </span>
+
+                    <strong id="clinicalEvidence">
+                        No symptoms provided
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             GUIDANCE
+        ================================================== -->
+
+        <div
+            id="recommendationSection"
+            class="guidance-grid"
+        >
+
+
+            <!-- Recommendations -->
+
+            <div class="premium-card guidance-card recommendation-card">
+
+                <div class="guidance-header">
+
+                    <div class="guidance-icon recommendation-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span class="section-label">
+                            AI GUIDANCE
+                        </span>
+
+                        <h2>
+                            Recommendations
+                        </h2>
+
+                        <p>
+                            Suggested next steps
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ul
+                    id="recommendationsList"
+                    class="result-list"
+                ></ul>
+
+            </div>
+
+
+
+            <!-- Precautions -->
+
+            <div class="premium-card guidance-card precaution-card">
+
+                <div class="guidance-header">
+
+                    <div class="guidance-icon precaution-icon">
+                        ◇
+                    </div>
+
+                    <div>
+
+                        <span class="section-label">
+                            SAFETY
+                        </span>
+
+                        <h2>
+                            Precautions
+                        </h2>
+
+                        <p>
+                            General precautionary guidance
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ul
+                    id="precautionsList"
+                    class="result-list"
+                ></ul>
+
+            </div>
+
+
+
+            <!-- Seek care -->
+
+            <div class="premium-card guidance-card care-card">
+
+                <div class="guidance-header">
+
+                    <div class="guidance-icon care-icon">
+                        !
+                    </div>
+
+                    <div>
+
+                        <span class="section-label">
+                            FOLLOW-UP
+                        </span>
+
+                        <h2>
+                            When to Seek Care
+                        </h2>
+
+                        <p>
+                            Warning signs requiring attention
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <ul
+                    id="seekCareList"
+                    class="result-list"
+                ></ul>
+
+            </div>
+
+
+
+            <!-- Urgency -->
+
+            <div class="premium-card guidance-card urgency-card">
+
+                <div class="guidance-header">
+
+                    <div class="guidance-icon urgency-icon">
+                        +
+                    </div>
+
+                    <div>
+
+                        <span class="section-label">
+                            CLINICAL PRIORITY
+                        </span>
+
+                        <h2>
+                            Clinical Urgency
+                        </h2>
+
+                        <p>
+                            Recommended follow-up priority
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="urgency-result">
+
+                    <span class="urgency-dot"></span>
+
+                    <span id="urgencyResult">
+                        —
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EXPLAINABLE AI
+        ================================================== -->
+
+        <div class="premium-card visual-card">
+
+            <div class="card-header compact">
+
+                <div class="header-icon blue-icon">
+                    ✦
+                </div>
+
+                <div>
+
+                    <span class="section-label">
+                        EXPLAINABLE AI
+                    </span>
+
+                    <h2>
+                        Visual Evidence
+                    </h2>
+
+                    <p>
+                        Model-focused visual explanation of the submitted image.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="gradcamSection"
+                class="gradcam-area"
+            >
+
+                <div class="gradcam-placeholder">
+
+                    <div class="ai-placeholder-icon">
+                        AI
+                    </div>
+
+                    <strong>
+                        Visual explanation
+                    </strong>
+
+                    <p>
+                        Grad-CAM visualization will appear here after analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             DISCLAIMER
+        ================================================== -->
+
+        <div class="medical-disclaimer">
+
+            <div class="disclaimer-icon">
+                i
+            </div>
+
+            <div>
+
+                <strong>
+                    Important Clinical Notice
+                </strong>
+
+                <p>
+                    OtitisAI-CDSS provides AI-assisted decision support
+                    and is not a replacement for professional medical
+                    examination, diagnosis, or treatment. Final clinical
+                    decisions should be made by a qualified healthcare
+                    professional.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div>
+
+            <strong>
+                OtitisAI-CDSS
+            </strong>
+
+            <span>
+                AI-assisted Otitis Media Clinical Decision Support System
+            </span>
+
+        </div>
+
+
+        <div class="footer-status">
+
+            <span class="status-dot"></span>
+
+            System Ready
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script
+    src="app.js"
+    defer>
+</script>
+
+</body>
+</html>
